@@ -1,0 +1,5 @@
+bun.lock
+data/auth.json
+data/sheets-config.json
+.env
+.env.local
