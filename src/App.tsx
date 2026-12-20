@@ -99,7 +99,7 @@ export default function App() {
     refreshPublicStore();
   }, [refreshPublicStore]);
 
-  // Realtime sync via SSE + focus + lightweight polling for direct Google Spreadsheet edits
+  // Realtime sync via SSE (local/Node) + focus + lightweight polling (Vercel & direct sheet edits)
   useEffect(() => {
     let source: EventSource | null = null;
     try {
@@ -116,6 +116,11 @@ export default function App() {
         } catch {
           // Ignore malformed keepalive events
         }
+      };
+      source.onerror = () => {
+        // On serverless hosts (Vercel) where SSE returns 204, stop reconnecting and rely on polling
+        source?.close();
+        source = null;
       };
     } catch {
       // Fallback polling below handles updates

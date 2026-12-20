@@ -63,6 +63,7 @@ export function createApiApp(): express.Express {
 
   app.get('/api/store', async (_req, res) => {
     try {
+      res.setHeader('Cache-Control', 'no-store, max-age=0');
       const data = await getPublicStoreAsync();
       res.json(data);
     } catch (err) {
@@ -71,6 +72,13 @@ export function createApiApp(): express.Express {
   });
 
   app.get('/api/events', (req, res) => {
+    // Vercel Serverless functions do not support indefinite SSE streams cleanly;
+    // clients automatically fall back to lightweight polling + focus refresh.
+    if (process.env.VERCEL) {
+      res.status(204).end();
+      return;
+    }
+
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('Connection', 'keep-alive');
