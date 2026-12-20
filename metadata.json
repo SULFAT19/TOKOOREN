@@ -1,0 +1,6 @@
+{
+  "name": "Toko Oren",
+  "description": "Portal belanja modern Toko Oren dengan katalog produk kurasi, testimoni pembeli, keranjang checkout otomatis ke WhatsApp, serta dasbor administrator lengkap dengan sinkronisasi realtime.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
